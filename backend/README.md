@@ -1,20 +1,42 @@
 # SangueConecta — Backend
 
-API REST do sistema **SangueConecta**, implementada em **Python 3.11+ / FastAPI** seguindo o estilo **Monólito Modular** (ADR-001 e ADR-002).
+API REST do sistema **SangueConecta**, implementada em **Python / FastAPI** seguindo o estilo **Monólito Modular** (ADR-001 e ADR-002).
 
-## Arquitetura Interna Planejada
-
-O código será organizado por módulos de domínio com fronteiras claras e separação estrita em camadas:
+## Arquitetura Interna
 
 ```text
-Router (Controller / HTTP + validação Pydantic)
-  └──> Service (Regras de negócio e controle transacional)
+Router (HTTP + validação)
+  └──> Service (Regras de negócio)
         └──> Repository (Acesso a dados / SQLAlchemy / PostgreSQL)
 ```
 
-- **Regras:** Nenhuma regra de negócio nos routers e nenhuma consulta SQL fora da camada de repositórios.
-- **Linter/Formatter:** `ruff`
-- **Testes:** `pytest` + `httpx`
-- **Migrations:** `alembic`
+## Execução Local
 
-> **Status:** Estrutura reservada na Etapa 1. O esqueleto ambulante (`GET /health` com `SELECT 1`, CORS e variáveis de ambiente) será implementado na **Etapa 2**.
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+# Preencha DATABASE_URL no .env com a string do Neon (nunca commitar o .env)
+uvicorn app.main:app --reload --port 8000
+```
+
+Após iniciar, teste `http://localhost:8000/health`.
+
+## Deploy no Render (Web Service)
+
+1. No painel do Render: **New Web Service** → conecte o repositório `GeovaneVentura/sangueconecta`.
+2. Configurações do serviço:
+   - **Name:** `sangueconecta-api`
+   - **Region:** `Virginia (US East)` *(mesma região do Neon)*
+   - **Root Directory:** `backend`
+   - **Runtime:** `Python 3`
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+   - **Instance Type:** `Free`
+3. Variáveis de ambiente (**Environment Variables**):
+   - `APP_ENV`: `production`
+   - `DATABASE_URL`: *Connection string* copiada do botão **Connect** no Neon
+   - `CORS_ORIGINS`: `http://localhost:5173` *(após publicar na Vercel, atualizar para `https://SEU-APP.vercel.app,http://localhost:5173`)*
+4. Valide acessando `https://SEU-SERVICO.onrender.com/health`.

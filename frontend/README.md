@@ -1,12 +1,37 @@
 # SangueConecta — Frontend
 
-Aplicação web SPA (Single Page Application) do sistema **SangueConecta**, construída com **React + Vite + TypeScript**.
+Aplicação web SPA do sistema **SangueConecta**, construída com **React + Vite + TypeScript**.
 
-## Arquitetura Interna Planejada
+## Arquitetura Interna
 
-- **Telas e Componentes:** Interfaces organizadas por fluxo de usuário (Login, Registro/Rastreamento/Triagem de Bolsas e Painel de Estoque).
-- **Camada de Serviços:** Toda comunicação HTTP com o backend ocorre exclusivamente por uma camada de serviços dedicada (usando a URL configurada por variável de ambiente), nunca diretamente dentro de componentes visuais.
-- **UX e Acessibilidade:** Tratamento explícito de estados de carregamento (incluindo *cold start* do Render), erro e lista vazia, com rótulos acessíveis e navegação por teclado.
-- **Linter/Formatter:** ESLint + Prettier.
+- `src/services/apiClient.ts`: cliente HTTP centralizado que lê exclusivamente `VITE_API_URL`.
+- `src/services/healthService.ts`: serviço de verificação de saúde (`GET /health`) com medição de latência.
+- `src/App.tsx`: interface do esqueleto ambulante tratando carregamento (*cold start*), sucesso (`API OK · Banco OK`) e erro.
 
-> **Status:** Estrutura reservada na Etapa 1. O esqueleto ambulante (página consumindo `GET /health` na Vercel) será implementado na **Etapa 2**.
+## Execução Local
+
+```powershell
+cd frontend
+npm install
+Copy-Item .env.example .env
+# Ajuste VITE_API_URL no .env se a API não estiver em http://localhost:8000
+npm run dev
+```
+
+Build de produção:
+
+```powershell
+npm run build
+```
+
+## Deploy na Vercel
+
+1. No painel da Vercel: **Add New... → Project** → importe `GeovaneVentura/sangueconecta`.
+2. Configurações do projeto:
+   - **Framework Preset:** `Vite`
+   - **Root Directory:** `frontend`
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+3. Variável de ambiente (**Environment Variables**):
+   - `VITE_API_URL`: URL pública do backend no Render (ex.: `https://sangueconecta-api.onrender.com`, **sem barra no final**)
+4. Após o deploy na Vercel, copie a URL gerada e adicione-a em `CORS_ORIGINS` no painel do Render.

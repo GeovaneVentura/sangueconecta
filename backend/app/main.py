@@ -1,0 +1,34 @@
+"""Ponto de entrada da API FastAPI SangueConecta."""
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.core.config import settings
+from app.modules.health.router import router as health_router
+
+app = FastAPI(
+    title="SangueConecta API",
+    version="0.1.0",
+    description="API do protótipo SangueConecta (Monólito Modular).",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origin_list,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.get("/", tags=["Root"])
+def read_root() -> dict[str, str]:
+    """Retorna metadados básicos da API."""
+    return {
+        "service": "SangueConecta API",
+        "status": "running",
+        "health": "/health",
+    }
+
+
+app.include_router(health_router)
