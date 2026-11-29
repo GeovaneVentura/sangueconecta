@@ -29,25 +29,31 @@ Toda a documentação de contexto, escopo, decisões arquiteturais e contrato da
 ├── docs/          # Pacote de contexto para IA (histórias, ADRs, C4, modelo preliminar, contrato da API e registro de IA)
 ├── backend/       # API REST em FastAPI (Monólito Modular: router -> service -> repository)
 ├── frontend/      # SPA em React + Vite + TypeScript (camada de serviços dedicada para consumo da API)
+├── AGENTS.md      # Guia de código, regras de arquitetura/qualidade e template de prompt para IA
 ├── .gitignore
 └── README.md
 ```
 
 ## Ambientes Publicados
 
-> *Espaço reservado para a Etapa 2 (Ambiente e Esqueleto Ambulante).*
+- **Frontend (Vercel):** [https://sangueconecta.vercel.app](https://sangueconecta.vercel.app)
+- **Backend (Render):** [https://sangueconecta.onrender.com](https://sangueconecta.onrender.com)
+- **Health Check (`/health`):** [https://sangueconecta.onrender.com/health](https://sangueconecta.onrender.com/health)
 
-- **Frontend (Vercel):** *A configurar na Etapa 2*
-- **Backend (Render):** *A configurar na Etapa 2*
-- **Health Check (`/health`):** *A configurar na Etapa 2*
+> **Nota sobre o plano gratuito do Render:** O serviço de backend no plano gratuito do Render entra em hibernação após períodos de inatividade e pode atrasar a primeira requisição (*cold start*) em **50 segundos ou mais** (com observado ~53s de inicialização/deploy no Render). O frontend exibe um aviso explícito durante o carregamento para orientar o usuário nessa latência inicial.
 
-> **Nota sobre o plano gratuito do Render:** O serviço de backend no plano gratuito do Render entra em hibernação após períodos de inatividade. Como resultado, a primeira requisição após um período ocioso (*cold start*) pode levar cerca de **1 minuto** para responder. O frontend tratará estados de carregamento adequadamente para essa latência inicial, e o tempo exato observado será registrado aqui na Etapa 2.
+## Verificação Rápida de Qualidade (Etapa 3)
+
+Consulte as regras completas em [AGENTS.md](./AGENTS.md).
+
+- **Backend (Ruff):** `ruff check app` e `ruff format --check app` em `backend/`
+- **Frontend (ESLint + Prettier):** `npm run lint`, `npm run format:check` e `npm run build` em `frontend/`
 
 ## Acompanhamento das Etapas
 
 - [x] **Etapa 1:** Pacote de contexto para a IA (`/docs` completo)
-- [ ] **Etapa 2:** Ambiente e esqueleto ambulante (Neon + Render + Vercel)
-- [ ] **Etapa 3:** Guia de código do projeto (`AGENTS.md`, linters e template de prompt)
+- [x] **Etapa 2:** Ambiente e esqueleto ambulante (Neon + Render + Vercel)
+- [x] **Etapa 3:** Guia de código do projeto (`AGENTS.md`, linters e template de prompt)
 - [ ] **Etapa 4:** Banco de dados com IA (migrations, seeds e DER)
 - [ ] **Etapa 5:** Backend com IA (endpoints, testes e OpenAPI)
 - [ ] **Etapa 6:** Frontend com IA (telas consumindo a API real)

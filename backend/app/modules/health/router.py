@@ -1,6 +1,7 @@
 """Rotas HTTP do módulo de health check."""
 
 from collections.abc import Generator
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, status
 from fastapi.responses import JSONResponse
@@ -29,7 +30,7 @@ def get_optional_db() -> Generator[Session | None, None, None]:
 
 
 @router.get("/health")
-def health_check(db: Session | None = Depends(get_optional_db)) -> JSONResponse:
+def health_check(db: Annotated[Session | None, Depends(get_optional_db)]) -> JSONResponse:
     """Retorna saúde da API e do banco de dados executando SELECT 1."""
     try:
         payload = check_system_health(db)

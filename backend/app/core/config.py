@@ -32,9 +32,7 @@ class Settings(BaseSettings):
     def cors_origin_list(self) -> list[str]:
         """Retorna a lista limpa de origens permitidas no CORS."""
         return [
-            origin.strip().rstrip("/")
-            for origin in self.cors_origins.split(",")
-            if origin.strip()
+            origin.strip().rstrip("/") for origin in self.cors_origins.split(",") if origin.strip()
         ]
 
 

@@ -24,7 +24,8 @@ Para o protótipo implantado desta atividade prática, o grupo priorizou o **nú
 3. [**Arquitetura C4 (Níveis 1, 2 e 3)**](./arquitetura-c4.md) — Diagramas de Contexto, Contêineres e Componentes alinhados à stack escolhida.
 4. [**Modelo de Dados Preliminar**](./modelo-dados-preliminar.md) — Modelo conceitual do domínio e mapeamento preliminar de tabelas e regras LGPD (base para as migrations da Etapa 4).
 5. [**Contrato da API REST**](./contrato-api.md) — Especificação completa de endpoints (entrada, saída, validações, erros padronizados) e matriz de consistência com as histórias.
-6. [**Registro de Uso de IA**](./registro-uso-ia.md) — Histórico transparente de ferramentas, planos, prompts, verificações e ajustes manuais.
+6. [**Guia de Código e Regras para IA**](../AGENTS.md) — Regras verificáveis de arquitetura, limites de complexidade/tamanho, tratamento de erros, testes e template fixo de prompt.
+7. [**Registro de Uso de IA**](./registro-uso-ia.md) — Histórico transparente de ferramentas, planos, prompts, verificações e ajustes manuais.
 
 ## 3. O que Está Dentro vs. Fora do Escopo do Protótipo
 

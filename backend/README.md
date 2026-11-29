@@ -24,6 +24,19 @@ uvicorn app.main:app --reload --port 8000
 
 Após iniciar, teste `http://localhost:8000/health`.
 
+## Qualidade de Código e Testes (Etapa 3)
+
+Instale as dependências de desenvolvimento e execute o **Ruff** (linter + formatter):
+
+```powershell
+cd backend
+pip install -r requirements-dev.txt
+ruff check app
+ruff format --check app
+```
+
+> As regras de complexidade (`<= 10`), tamanho de função e número máximo de parâmetros (`<= 4`) estão configuradas em [pyproject.toml](./pyproject.toml) e detalhadas em [../AGENTS.md](../AGENTS.md).
+
 ## Deploy no Render (Web Service)
 
 1. No painel do Render: **New Web Service** → conecte o repositório `GeovaneVentura/sangueconecta`.
