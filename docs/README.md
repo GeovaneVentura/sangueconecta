@@ -22,10 +22,11 @@ Para o protótipo implantado desta atividade prática, o grupo priorizou o **nú
    - [**ADR-002 — Stack Tecnológica e Persistência**](./adrs/ADR-002-stack-tecnologica-e-persistencia.md) (Python/FastAPI, SQLAlchemy/Alembic, PostgreSQL Neon, React/Vite)
    - [**ADR-003 — Autenticação, RBAC e LGPD**](./adrs/ADR-003-autenticacao-rbac-e-lgpd.md) (JWT, bcrypt, matriz de permissões e minimização de dados)
 3. [**Arquitetura C4 (Níveis 1, 2 e 3)**](./arquitetura-c4.md) — Diagramas de Contexto, Contêineres e Componentes alinhados à stack escolhida.
-4. [**Modelo de Dados Preliminar**](./modelo-dados-preliminar.md) — Modelo conceitual do domínio e mapeamento preliminar de tabelas e regras LGPD (base para as migrations da Etapa 4).
-5. [**Contrato da API REST**](./contrato-api.md) — Especificação completa de endpoints (entrada, saída, validações, erros padronizados) e matriz de consistência com as histórias.
-6. [**Guia de Código e Regras para IA**](../AGENTS.md) — Regras verificáveis de arquitetura, limites de complexidade/tamanho, tratamento de erros, testes e template fixo de prompt.
-7. [**Registro de Uso de IA**](./registro-uso-ia.md) — Histórico transparente de ferramentas, planos, prompts, verificações e ajustes manuais.
+4. [**Modelo de Dados Preliminar**](./modelo-dados-preliminar.md) — Modelo conceitual do domínio e mapeamento preliminar das entidades.
+5. [**Diagrama Entidade-Relacionamento (DER)**](./diagrama-er.md) — Esquema relacional final (7 tabelas), justificativas, riscos e revisão LGPD (Etapa 4).
+6. [**Contrato da API REST**](./contrato-api.md) — Especificação completa de endpoints (entrada, saída, validações, erros padronizados) e matriz de consistência com as histórias.
+7. [**Guia de Código e Regras para IA**](../AGENTS.md) — Regras verificáveis de arquitetura, limites de complexidade/tamanho, tratamento de erros, testes e template fixo de prompt.
+8. [**Registro de Uso de IA**](./registro-uso-ia.md) — Histórico transparente de ferramentas, planos, prompts, verificações e ajustes manuais.
 
 ## 3. O que Está Dentro vs. Fora do Escopo do Protótipo
 

@@ -3,6 +3,18 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+def normalizar_database_url(raw_url: str) -> str:
+    """Normaliza URLs postgres/postgresql do Neon para o driver psycopg."""
+    cleaned = raw_url.strip()
+    if not cleaned:
+        return ""
+    if cleaned.startswith("postgres://"):
+        return cleaned.replace("postgres://", "postgresql+psycopg://", 1)
+    if cleaned.startswith("postgresql://"):
+        return cleaned.replace("postgresql://", "postgresql+psycopg://", 1)
+    return cleaned
+
+
 class Settings(BaseSettings):
     """Parâmetros de ambiente da API SangueConecta."""
 
@@ -15,18 +27,12 @@ class Settings(BaseSettings):
     app_env: str = "development"
     database_url: str = ""
     cors_origins: str = "http://localhost:5173"
+    seed_user_password: str = ""
 
     @property
     def sqlalchemy_database_url(self) -> str:
-        """Normaliza URLs postgres/postgresql do Neon para o driver psycopg."""
-        raw_url = self.database_url.strip()
-        if not raw_url:
-            return ""
-        if raw_url.startswith("postgres://"):
-            return raw_url.replace("postgres://", "postgresql+psycopg://", 1)
-        if raw_url.startswith("postgresql://"):
-            return raw_url.replace("postgresql://", "postgresql+psycopg://", 1)
-        return raw_url
+        """Retorna a URL de conexão normalizada para SQLAlchemy 2.0 + psycopg."""
+        return normalizar_database_url(self.database_url)
 
     @property
     def cors_origin_list(self) -> list[str]:

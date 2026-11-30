@@ -37,6 +37,26 @@ ruff format --check app
 
 > As regras de complexidade (`<= 10`), tamanho de função e número máximo de parâmetros (`<= 4`) estão configuradas em [pyproject.toml](./pyproject.toml) e detalhadas em [../AGENTS.md](../AGENTS.md).
 
+## Banco de Dados: Migrations e Seeds (Etapa 4)
+
+1. Certifique-se de que `backend/.env` possui `DATABASE_URL` (string do Neon) e `SEED_USER_PASSWORD` preenchidos.
+2. Aplique as migrations e popule os dados fictícios iniciais:
+
+```powershell
+cd backend
+.\.venv\Scripts\Activate.ps1
+alembic upgrade head
+python -m app.db.seed
+```
+
+3. Conferência sugerida no **SQL Editor do Neon**:
+
+```sql
+SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY table_name;
+SELECT status, bloqueada, COUNT(*) FROM bolsas_sangue GROUP BY status, bloqueada;
+SELECT tipo_sanguineo, COUNT(*) FROM bolsas_sangue WHERE status = 'APTA' AND bloqueada = false GROUP BY tipo_sanguineo;
+```
+
 ## Deploy no Render (Web Service)
 
 1. No painel do Render: **New Web Service** → conecte o repositório `GeovaneVentura/sangueconecta`.

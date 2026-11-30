@@ -54,7 +54,7 @@ Consulte as regras completas em [AGENTS.md](./AGENTS.md).
 - [x] **Etapa 1:** Pacote de contexto para a IA (`/docs` completo)
 - [x] **Etapa 2:** Ambiente e esqueleto ambulante (Neon + Render + Vercel)
 - [x] **Etapa 3:** Guia de código do projeto (`AGENTS.md`, linters e template de prompt)
-- [ ] **Etapa 4:** Banco de dados com IA (migrations, seeds e DER)
+- [x] **Etapa 4:** Banco de dados com IA (migrations, seeds e [DER](./docs/diagrama-er.md))
 - [ ] **Etapa 5:** Backend com IA (endpoints, testes e OpenAPI)
 - [ ] **Etapa 6:** Frontend com IA (telas consumindo a API real)
 - [ ] **Etapa 7:** Integração, testes ponta a ponta e retrospectiva sobre o uso de IA
