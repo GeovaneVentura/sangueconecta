@@ -24,7 +24,7 @@ Para o protótipo implantado desta atividade prática, o grupo priorizou o **nú
 3. [**Arquitetura C4 (Níveis 1, 2 e 3)**](./arquitetura-c4.md) — Diagramas de Contexto, Contêineres e Componentes alinhados à stack escolhida.
 4. [**Modelo de Dados Preliminar**](./modelo-dados-preliminar.md) — Modelo conceitual do domínio e mapeamento preliminar das entidades.
 5. [**Diagrama Entidade-Relacionamento (DER)**](./diagrama-er.md) — Esquema relacional final (7 tabelas), justificativas, riscos e revisão LGPD (Etapa 4).
-6. [**Contrato da API REST**](./contrato-api.md) — Especificação completa de endpoints (entrada, saída, validações, erros padronizados) e matriz de consistência com as histórias.
+6. [**Contrato da API REST**](./contrato-api.md) — Especificação completa de endpoints (entrada, saída, validações, erros padronizados) e matriz de consistência com as histórias (esquema exportado em [`openapi.json`](./openapi.json)).
 7. [**Guia de Código e Regras para IA**](../AGENTS.md) — Regras verificáveis de arquitetura, limites de complexidade/tamanho, tratamento de erros, testes e template fixo de prompt.
 8. [**Registro de Uso de IA**](./registro-uso-ia.md) — Histórico transparente de ferramentas, planos, prompts, verificações e ajustes manuais.
 

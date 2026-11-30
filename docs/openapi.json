@@ -1,0 +1,1410 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SangueConecta API",
+    "description": "API do protótipo SangueConecta (Monólito Modular).",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "Root"
+        ],
+        "summary": "Read Root",
+        "description": "Retorna metadados básicos da API.",
+        "operationId": "read_root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Read Root  Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health Check",
+        "description": "Retorna saúde da API e do banco de dados executando SELECT 1.",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "Autenticação"
+        ],
+        "summary": "Login",
+        "description": "Autentica operador ou gestor e retorna token JWT.",
+        "operationId": "login_api_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "tags": [
+          "Autenticação"
+        ],
+        "summary": "Me",
+        "description": "Retorna os dados do usuário autenticado pelo token JWT.",
+        "operationId": "me_api_v1_auth_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/doadores": {
+      "get": {
+        "tags": [
+          "Doadores"
+        ],
+        "summary": "Listar",
+        "description": "Lista doadores fictícios pré-cadastrados para seleção na coleta.",
+        "operationId": "listar_api_v1_doadores_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "busca",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Busca"
+            }
+          },
+          {
+            "name": "tipo_sanguineo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "A+",
+                    "A-",
+                    "B+",
+                    "B-",
+                    "AB+",
+                    "AB-",
+                    "O+",
+                    "O-"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tipo Sanguineo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DoadorListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bolsas": {
+      "post": {
+        "tags": [
+          "Bolsas"
+        ],
+        "summary": "Criar Bolsa",
+        "description": "Registra uma nova bolsa coletada vinculada ao doador (US09 e US10).",
+        "operationId": "criar_bolsa_api_v1_bolsas_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BolsaCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BolsaCreateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Bolsas"
+        ],
+        "summary": "Listar",
+        "description": "Lista bolsas de sangue do hemocentro com filtros opcionais.",
+        "operationId": "listar_api_v1_bolsas_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "COLETADA",
+                    "APTA",
+                    "DESCARTADA"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "tipo_sanguineo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "A+",
+                    "A-",
+                    "B+",
+                    "B-",
+                    "AB+",
+                    "AB-",
+                    "O+",
+                    "O-"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tipo Sanguineo"
+            }
+          },
+          {
+            "name": "codigo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Codigo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BolsaListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bolsas/{bolsa_id}": {
+      "get": {
+        "tags": [
+          "Bolsas"
+        ],
+        "summary": "Detalhar",
+        "description": "Retorna os detalhes de uma bolsa específica e sua triagem sorológica.",
+        "operationId": "detalhar_api_v1_bolsas__bolsa_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "bolsa_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "title": "Bolsa Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BolsaDetalheResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bolsas/{bolsa_id}/triagem": {
+      "post": {
+        "tags": [
+          "Bolsas"
+        ],
+        "summary": "Registrar Triagem",
+        "description": "Registra resultado sorológico da bolsa com aprovação ou descarte automático (US11/US13).",
+        "operationId": "registrar_triagem_api_v1_bolsas__bolsa_id__triagem_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "bolsa_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "title": "Bolsa Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TriagemCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TriagemRegistroResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bolsas/{bolsa_id}/timeline": {
+      "get": {
+        "tags": [
+          "Bolsas"
+        ],
+        "summary": "Consultar Timeline",
+        "description": "Retorna a linha do tempo cronológica e imutável da bolsa (US12).",
+        "operationId": "consultar_timeline_api_v1_bolsas__bolsa_id__timeline_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "bolsa_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "title": "Bolsa Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineBolsaResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/estoque": {
+      "get": {
+        "tags": [
+          "Estoque"
+        ],
+        "summary": "Painel Estoque",
+        "description": "Retorna o estoque atual de bolsas aptas por tipo sanguíneo do hemocentro.",
+        "operationId": "painel_estoque_api_v1_estoque_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstoquePainelResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BolsaCreateRequest": {
+        "properties": {
+          "doador_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Doador Id"
+          },
+          "data_coleta": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Data Coleta"
+          },
+          "volume_ml": {
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 350.0,
+            "title": "Volume Ml"
+          },
+          "responsavel_coleta": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 3,
+            "title": "Responsavel Coleta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "doador_id",
+          "data_coleta",
+          "volume_ml",
+          "responsavel_coleta"
+        ],
+        "title": "BolsaCreateRequest",
+        "description": "Payload de entrada para registro de nova bolsa coletada (US09)."
+      },
+      "BolsaCreateResponse": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "codigo_unico": {
+            "type": "string",
+            "title": "Codigo Unico"
+          },
+          "doador_id": {
+            "type": "integer",
+            "title": "Doador Id"
+          },
+          "doador_nome": {
+            "type": "string",
+            "title": "Doador Nome"
+          },
+          "hemocentro_id": {
+            "type": "integer",
+            "title": "Hemocentro Id"
+          },
+          "tipo_sanguineo": {
+            "type": "string",
+            "title": "Tipo Sanguineo"
+          },
+          "volume_ml": {
+            "type": "integer",
+            "title": "Volume Ml"
+          },
+          "data_coleta": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Data Coleta"
+          },
+          "responsavel_coleta": {
+            "type": "string",
+            "title": "Responsavel Coleta"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "bloqueada": {
+            "type": "boolean",
+            "title": "Bloqueada"
+          },
+          "criado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criado Em"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "codigo_unico",
+          "doador_id",
+          "doador_nome",
+          "hemocentro_id",
+          "tipo_sanguineo",
+          "volume_ml",
+          "data_coleta",
+          "responsavel_coleta",
+          "status",
+          "bloqueada",
+          "criado_em"
+        ],
+        "title": "BolsaCreateResponse",
+        "description": "Resposta ao criar ou detalhar uma bolsa de sangue."
+      },
+      "BolsaDetalheResponse": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "codigo_unico": {
+            "type": "string",
+            "title": "Codigo Unico"
+          },
+          "doador_id": {
+            "type": "integer",
+            "title": "Doador Id"
+          },
+          "doador_nome": {
+            "type": "string",
+            "title": "Doador Nome"
+          },
+          "hemocentro_id": {
+            "type": "integer",
+            "title": "Hemocentro Id"
+          },
+          "tipo_sanguineo": {
+            "type": "string",
+            "title": "Tipo Sanguineo"
+          },
+          "volume_ml": {
+            "type": "integer",
+            "title": "Volume Ml"
+          },
+          "data_coleta": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Data Coleta"
+          },
+          "responsavel_coleta": {
+            "type": "string",
+            "title": "Responsavel Coleta"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "bloqueada": {
+            "type": "boolean",
+            "title": "Bloqueada"
+          },
+          "criado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criado Em"
+          },
+          "triagem": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TriagemDetalheResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "codigo_unico",
+          "doador_id",
+          "doador_nome",
+          "hemocentro_id",
+          "tipo_sanguineo",
+          "volume_ml",
+          "data_coleta",
+          "responsavel_coleta",
+          "status",
+          "bloqueada",
+          "criado_em"
+        ],
+        "title": "BolsaDetalheResponse",
+        "description": "Detalhes completos da bolsa, incluindo triagem quando já realizada."
+      },
+      "BolsaListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BolsaResumoResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "BolsaListResponse",
+        "description": "Envelope de listagem de bolsas."
+      },
+      "BolsaResumoResponse": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "codigo_unico": {
+            "type": "string",
+            "title": "Codigo Unico"
+          },
+          "doador_id": {
+            "type": "integer",
+            "title": "Doador Id"
+          },
+          "doador_nome": {
+            "type": "string",
+            "title": "Doador Nome"
+          },
+          "tipo_sanguineo": {
+            "type": "string",
+            "title": "Tipo Sanguineo"
+          },
+          "volume_ml": {
+            "type": "integer",
+            "title": "Volume Ml"
+          },
+          "data_coleta": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Data Coleta"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "bloqueada": {
+            "type": "boolean",
+            "title": "Bloqueada"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "codigo_unico",
+          "doador_id",
+          "doador_nome",
+          "tipo_sanguineo",
+          "volume_ml",
+          "data_coleta",
+          "status",
+          "bloqueada"
+        ],
+        "title": "BolsaResumoResponse",
+        "description": "Resumo de bolsa utilizado na listagem."
+      },
+      "DoadorItemResponse": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "codigo_doador": {
+            "type": "string",
+            "title": "Codigo Doador"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "tipo_sanguineo": {
+            "type": "string",
+            "title": "Tipo Sanguineo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "codigo_doador",
+          "nome",
+          "tipo_sanguineo"
+        ],
+        "title": "DoadorItemResponse",
+        "description": "Representação pública de um doador ativo para seleção na coleta."
+      },
+      "DoadorListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DoadorItemResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "DoadorListResponse",
+        "description": "Envelope de listagem paginável/totalizada de doadores."
+      },
+      "EstoqueItemResponse": {
+        "properties": {
+          "tipo_sanguineo": {
+            "type": "string",
+            "title": "Tipo Sanguineo"
+          },
+          "quantidade_apta": {
+            "type": "integer",
+            "title": "Quantidade Apta"
+          },
+          "nivel_critico": {
+            "type": "integer",
+            "title": "Nivel Critico"
+          },
+          "nivel_baixo": {
+            "type": "integer",
+            "title": "Nivel Baixo"
+          },
+          "nivel": {
+            "type": "string",
+            "enum": [
+              "CRITICO",
+              "BAIXO",
+              "NORMAL"
+            ],
+            "title": "Nivel"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tipo_sanguineo",
+          "quantidade_apta",
+          "nivel_critico",
+          "nivel_baixo",
+          "nivel"
+        ],
+        "title": "EstoqueItemResponse",
+        "description": "Situação atual de um tipo sanguíneo frente aos limiares configurados."
+      },
+      "EstoquePainelResponse": {
+        "properties": {
+          "hemocentro_id": {
+            "type": "integer",
+            "title": "Hemocentro Id"
+          },
+          "hemocentro_nome": {
+            "type": "string",
+            "title": "Hemocentro Nome"
+          },
+          "atualizado_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Atualizado Em"
+          },
+          "resumo": {
+            "$ref": "#/components/schemas/EstoqueResumoResponse"
+          },
+          "itens": {
+            "items": {
+              "$ref": "#/components/schemas/EstoqueItemResponse"
+            },
+            "type": "array",
+            "title": "Itens"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hemocentro_id",
+          "hemocentro_nome",
+          "atualizado_em",
+          "resumo",
+          "itens"
+        ],
+        "title": "EstoquePainelResponse",
+        "description": "Resposta completa do painel de estoque por tipo sanguíneo (US15)."
+      },
+      "EstoqueResumoResponse": {
+        "properties": {
+          "total_bolsas_aptas": {
+            "type": "integer",
+            "title": "Total Bolsas Aptas"
+          },
+          "tipos_criticos": {
+            "type": "integer",
+            "title": "Tipos Criticos"
+          },
+          "tipos_baixos": {
+            "type": "integer",
+            "title": "Tipos Baixos"
+          },
+          "tipos_normais": {
+            "type": "integer",
+            "title": "Tipos Normais"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_bolsas_aptas",
+          "tipos_criticos",
+          "tipos_baixos",
+          "tipos_normais"
+        ],
+        "title": "EstoqueResumoResponse",
+        "description": "Contadores agregados dos níveis de estoque do hemocentro."
+      },
+      "EventoTimelineResponse": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "tipo_evento": {
+            "type": "string",
+            "title": "Tipo Evento"
+          },
+          "descricao": {
+            "type": "string",
+            "title": "Descricao"
+          },
+          "detalhes": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Detalhes"
+          },
+          "ator_nome": {
+            "type": "string",
+            "title": "Ator Nome"
+          },
+          "ocorrido_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ocorrido Em"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "tipo_evento",
+          "descricao",
+          "detalhes",
+          "ator_nome",
+          "ocorrido_em"
+        ],
+        "title": "EventoTimelineResponse",
+        "description": "Evento imutável da linha do tempo de rastreabilidade da bolsa (US12)."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LoginRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "senha": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 6,
+            "title": "Senha"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "senha"
+        ],
+        "title": "LoginRequest",
+        "description": "Payload de entrada para autenticação com e-mail e senha."
+      },
+      "LoginResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "token_type": {
+            "type": "string",
+            "const": "bearer",
+            "title": "Token Type",
+            "default": "bearer"
+          },
+          "usuario": {
+            "$ref": "#/components/schemas/UsuarioResponse"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "usuario"
+        ],
+        "title": "LoginResponse",
+        "description": "Resposta do endpoint de login contendo token JWT e dados do usuário."
+      },
+      "TimelineBolsaResponse": {
+        "properties": {
+          "bolsa_id": {
+            "type": "integer",
+            "title": "Bolsa Id"
+          },
+          "codigo_unico": {
+            "type": "string",
+            "title": "Codigo Unico"
+          },
+          "status_atual": {
+            "type": "string",
+            "title": "Status Atual"
+          },
+          "bloqueada": {
+            "type": "boolean",
+            "title": "Bloqueada"
+          },
+          "eventos": {
+            "items": {
+              "$ref": "#/components/schemas/EventoTimelineResponse"
+            },
+            "type": "array",
+            "title": "Eventos"
+          }
+        },
+        "type": "object",
+        "required": [
+          "bolsa_id",
+          "codigo_unico",
+          "status_atual",
+          "bloqueada",
+          "eventos"
+        ],
+        "title": "TimelineBolsaResponse",
+        "description": "Linha do tempo cronológica completa de uma bolsa de sangue."
+      },
+      "TriagemCreateRequest": {
+        "properties": {
+          "hiv": {
+            "type": "string",
+            "enum": [
+              "NEGATIVO",
+              "POSITIVO"
+            ],
+            "title": "Hiv"
+          },
+          "hepatite_b": {
+            "type": "string",
+            "enum": [
+              "NEGATIVO",
+              "POSITIVO"
+            ],
+            "title": "Hepatite B"
+          },
+          "hepatite_c": {
+            "type": "string",
+            "enum": [
+              "NEGATIVO",
+              "POSITIVO"
+            ],
+            "title": "Hepatite C"
+          },
+          "sifilis": {
+            "type": "string",
+            "enum": [
+              "NEGATIVO",
+              "POSITIVO"
+            ],
+            "title": "Sifilis"
+          },
+          "chagas": {
+            "type": "string",
+            "enum": [
+              "NEGATIVO",
+              "POSITIVO"
+            ],
+            "title": "Chagas"
+          },
+          "observacoes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observacoes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hiv",
+          "hepatite_b",
+          "hepatite_c",
+          "sifilis",
+          "chagas"
+        ],
+        "title": "TriagemCreateRequest",
+        "description": "Payload de entrada para registro da triagem sorológica (US11/US13)."
+      },
+      "TriagemDetalheResponse": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "hiv": {
+            "type": "string",
+            "title": "Hiv"
+          },
+          "hepatite_b": {
+            "type": "string",
+            "title": "Hepatite B"
+          },
+          "hepatite_c": {
+            "type": "string",
+            "title": "Hepatite C"
+          },
+          "sifilis": {
+            "type": "string",
+            "title": "Sifilis"
+          },
+          "chagas": {
+            "type": "string",
+            "title": "Chagas"
+          },
+          "resultado_final": {
+            "type": "string",
+            "title": "Resultado Final"
+          },
+          "observacoes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observacoes"
+          },
+          "realizada_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Realizada Em"
+          },
+          "operador_nome": {
+            "type": "string",
+            "title": "Operador Nome"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "hiv",
+          "hepatite_b",
+          "hepatite_c",
+          "sifilis",
+          "chagas",
+          "resultado_final",
+          "observacoes",
+          "realizada_em",
+          "operador_nome"
+        ],
+        "title": "TriagemDetalheResponse",
+        "description": "Dados completos da triagem exibidos nos detalhes da bolsa."
+      },
+      "TriagemRegistroResponse": {
+        "properties": {
+          "bolsa_id": {
+            "type": "integer",
+            "title": "Bolsa Id"
+          },
+          "codigo_unico": {
+            "type": "string",
+            "title": "Codigo Unico"
+          },
+          "status_bolsa": {
+            "type": "string",
+            "title": "Status Bolsa"
+          },
+          "bloqueada": {
+            "type": "boolean",
+            "title": "Bloqueada"
+          },
+          "triagem": {
+            "$ref": "#/components/schemas/TriagemResumoResponse"
+          }
+        },
+        "type": "object",
+        "required": [
+          "bolsa_id",
+          "codigo_unico",
+          "status_bolsa",
+          "bloqueada",
+          "triagem"
+        ],
+        "title": "TriagemRegistroResponse",
+        "description": "Resposta ao registrar uma triagem sorológica com transição de estado."
+      },
+      "TriagemResumoResponse": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "hiv": {
+            "type": "string",
+            "title": "Hiv"
+          },
+          "hepatite_b": {
+            "type": "string",
+            "title": "Hepatite B"
+          },
+          "hepatite_c": {
+            "type": "string",
+            "title": "Hepatite C"
+          },
+          "sifilis": {
+            "type": "string",
+            "title": "Sifilis"
+          },
+          "chagas": {
+            "type": "string",
+            "title": "Chagas"
+          },
+          "resultado_final": {
+            "type": "string",
+            "title": "Resultado Final"
+          },
+          "observacoes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observacoes"
+          },
+          "realizada_em": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Realizada Em"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "hiv",
+          "hepatite_b",
+          "hepatite_c",
+          "sifilis",
+          "chagas",
+          "resultado_final",
+          "observacoes",
+          "realizada_em"
+        ],
+        "title": "TriagemResumoResponse",
+        "description": "Dados da triagem sorológica sem identificador de operador."
+      },
+      "UsuarioResponse": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "perfil": {
+            "type": "string",
+            "title": "Perfil"
+          },
+          "hemocentro_id": {
+            "type": "integer",
+            "title": "Hemocentro Id"
+          },
+          "hemocentro_nome": {
+            "type": "string",
+            "title": "Hemocentro Nome"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "email",
+          "perfil",
+          "hemocentro_id",
+          "hemocentro_nome"
+        ],
+        "title": "UsuarioResponse",
+        "description": "Representação pública dos dados do usuário autenticado."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

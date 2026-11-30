@@ -8,11 +8,12 @@ from app.core.error_handlers import registrar_error_handlers
 from app.modules.auth.router import router as auth_router
 from app.modules.bolsas.router import router as bolsas_router
 from app.modules.doadores.router import router as doadores_router
+from app.modules.estoque.router import router as estoque_router
 from app.modules.health.router import router as health_router
 
 app = FastAPI(
     title="SangueConecta API",
-    version="0.1.0",
+    version="1.0.0",
     description="API do protótipo SangueConecta (Monólito Modular).",
 )
 
@@ -41,3 +42,4 @@ app.include_router(health_router)
 app.include_router(auth_router)
 app.include_router(doadores_router)
 app.include_router(bolsas_router)
+app.include_router(estoque_router)

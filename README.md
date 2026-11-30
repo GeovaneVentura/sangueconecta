@@ -38,6 +38,7 @@ Toda a documentação de contexto, escopo, decisões arquiteturais e contrato da
 
 - **Frontend (Vercel):** [https://sangueconecta.vercel.app](https://sangueconecta.vercel.app)
 - **Backend (Render):** [https://sangueconecta.onrender.com](https://sangueconecta.onrender.com)
+- **Documentação OpenAPI (Swagger UI):** [https://sangueconecta.onrender.com/docs](https://sangueconecta.onrender.com/docs)
 - **Health Check (`/health`):** [https://sangueconecta.onrender.com/health](https://sangueconecta.onrender.com/health)
 
 > **Nota sobre o plano gratuito do Render:** O serviço de backend no plano gratuito do Render entra em hibernação após períodos de inatividade e pode atrasar a primeira requisição (*cold start*) em **50 segundos ou mais** (com observado ~53s de inicialização/deploy no Render). O frontend exibe um aviso explícito durante o carregamento para orientar o usuário nessa latência inicial.
@@ -46,7 +47,7 @@ Toda a documentação de contexto, escopo, decisões arquiteturais e contrato da
 
 Consulte as regras completas em [AGENTS.md](./AGENTS.md).
 
-- **Backend (Ruff):** `ruff check app` e `ruff format --check app` em `backend/`
+- **Backend (Ruff + pytest):** `ruff check app`, `ruff format --check app` e `pytest tests` em `backend/`
 - **Frontend (ESLint + Prettier):** `npm run lint`, `npm run format:check` e `npm run build` em `frontend/`
 
 ## Acompanhamento das Etapas
@@ -55,6 +56,6 @@ Consulte as regras completas em [AGENTS.md](./AGENTS.md).
 - [x] **Etapa 2:** Ambiente e esqueleto ambulante (Neon + Render + Vercel)
 - [x] **Etapa 3:** Guia de código do projeto (`AGENTS.md`, linters e template de prompt)
 - [x] **Etapa 4:** Banco de dados com IA (migrations, seeds e [DER](./docs/diagrama-er.md))
-- [ ] **Etapa 5:** Backend com IA (endpoints, testes e OpenAPI)
+- [x] **Etapa 5:** Backend com IA (endpoints, testes e [OpenAPI](./docs/openapi.json))
 - [ ] **Etapa 6:** Frontend com IA (telas consumindo a API real)
 - [ ] **Etapa 7:** Integração, testes ponta a ponta e retrospectiva sobre o uso de IA
