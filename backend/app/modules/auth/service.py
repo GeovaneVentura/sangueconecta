@@ -78,3 +78,11 @@ def validar_perfil_autorizado(
     if usuario.perfil not in perfis_permitidos:
         raise AcessoNegadoError("Perfil sem permissão para esta operação.")
     return usuario
+
+
+def obter_nome_usuario_por_id(db: Session, usuario_id: int) -> str:
+    """Interface pública para outros módulos consultarem o nome de um usuário."""
+    registro = buscar_usuario_por_id(db, usuario_id)
+    if registro is None:
+        return "Usuário não identificado"
+    return registro[0].nome

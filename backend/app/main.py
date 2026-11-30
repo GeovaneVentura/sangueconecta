@@ -6,6 +6,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.core.error_handlers import registrar_error_handlers
 from app.modules.auth.router import router as auth_router
+from app.modules.bolsas.router import router as bolsas_router
+from app.modules.doadores.router import router as doadores_router
 from app.modules.health.router import router as health_router
 
 app = FastAPI(
@@ -37,3 +39,5 @@ def read_root() -> dict[str, str]:
 
 app.include_router(health_router)
 app.include_router(auth_router)
+app.include_router(doadores_router)
+app.include_router(bolsas_router)
