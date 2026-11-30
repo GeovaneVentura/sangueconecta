@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AppHeader } from "./components/AppHeader";
 import { useAuth } from "./hooks/useAuth";
+import { BolsasPage } from "./pages/BolsasPage";
 import { LoginPage } from "./pages/LoginPage";
 import { StatusPage } from "./pages/StatusPage";
 import type { AbaNavegacao, LoginPayload, UsuarioAutenticado } from "./types/auth";
@@ -32,12 +33,7 @@ function ConteudoAutenticado({
       />
     );
   }
-  return (
-    <ModuloPlaceholder
-      titulo="Registro e Rastreabilidade de Bolsas"
-      descricao="Fluxo de coleta, QR Code, triagem sorológica e linha do tempo será conectado no próximo incremento."
-    />
-  );
+  return <BolsasPage usuario={usuario} />;
 }
 
 function TelaCarregandoSessao() {
