@@ -4,10 +4,20 @@ Aplicação web SPA do sistema **SangueConecta**, construída com **React + Vite
 
 ## Arquitetura Interna
 
-- `src/services/apiClient.ts`: cliente HTTP centralizado que lê exclusivamente `VITE_API_URL`.
-- `src/services/healthService.ts`: serviço de verificação de saúde (`GET /health`) com medição de latência.
-- `src/components/HealthStatusFeedback.tsx`: renderização dos estados de carregamento (_cold start_), sucesso (`API OK · Banco OK`) e erro.
-- `src/App.tsx`: tela principal do esqueleto ambulante orquestrando a verificação.
+- `src/types/`: tipos TypeScript alinhados aos contratos da API (`auth.ts`, `bolsas.ts`, `estoque.ts`).
+- `src/services/`: **única camada** autorizada a chamar a API HTTP:
+  - `apiClient.ts`: cliente HTTP centralizado que lê exclusivamente `VITE_API_URL`, injeta JWT e normaliza o envelope de erro da API.
+  - `tokenStorage.ts`: armazenamento e limpeza do token JWT no navegador.
+  - `authService.ts`, `doadoresService.ts`, `bolsasService.ts`, `estoqueService.ts`, `healthService.ts`.
+- `src/hooks/`: hooks de estado e carregamento (`useAuth.ts`, `useBolsas.ts`, `useBolsaDetalhe.ts`, `useEstoque.ts`, `useHealthCheck.ts`).
+- `src/components/`: componentes reutilizáveis, incluindo `AppHeader.tsx`, `HealthStatusFeedback.tsx`, fluxo de bolsas (`components/bolsas/`, com QR Code via `qrcode.react`) e fluxo de estoque (`components/estoque/`).
+- `src/pages/`: telas principais do protótipo:
+  - `LoginPage.tsx`: autenticação multiperfil (`OPERADOR` e `GESTOR`, US28).
+  - `BolsasPage.tsx`: coleta de bolsas, geração de QR Code, triagem sorológica e linha do tempo auditável (US09–US13).
+  - `EstoquePage.tsx`: painel de estoque por tipo sanguíneo, resumo KPI e alertas de nível crítico (US15).
+  - `StatusPage.tsx`: diagnóstico de conectividade com a API e banco (`GET /health`) com aviso de _cold start_.
+- `src/utils/formatters.ts`: formatação de datas, rótulos de status, eventos e níveis de estoque.
+- `src/App.tsx`: roteamento por estado de autenticação e perfil (RBAC).
 
 ## Execução Local
 

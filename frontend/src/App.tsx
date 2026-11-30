@@ -2,18 +2,10 @@ import { useEffect, useState } from "react";
 import { AppHeader } from "./components/AppHeader";
 import { useAuth } from "./hooks/useAuth";
 import { BolsasPage } from "./pages/BolsasPage";
+import { EstoquePage } from "./pages/EstoquePage";
 import { LoginPage } from "./pages/LoginPage";
 import { StatusPage } from "./pages/StatusPage";
 import type { AbaNavegacao, LoginPayload, UsuarioAutenticado } from "./types/auth";
-
-function ModuloPlaceholder({ titulo, descricao }: { titulo: string; descricao: string }) {
-  return (
-    <section className="status-card">
-      <h1 className="card-title">{titulo}</h1>
-      <p className="card-subtitle">{descricao}</p>
-    </section>
-  );
-}
 
 function ConteudoAutenticado({
   usuario,
@@ -26,12 +18,7 @@ function ConteudoAutenticado({
     return <StatusPage />;
   }
   if (abaAtiva === "estoque" && usuario.perfil === "GESTOR") {
-    return (
-      <ModuloPlaceholder
-        titulo="Painel de Estoque por Tipo Sanguíneo"
-        descricao="Tela de estoque será conectada ao endpoint GET /api/v1/estoque no próximo incremento."
-      />
-    );
+    return <EstoquePage />;
   }
   return <BolsasPage usuario={usuario} />;
 }

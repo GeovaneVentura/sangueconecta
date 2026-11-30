@@ -1,9 +1,16 @@
 import type { StatusBolsa } from "../types/bolsas";
+import type { NivelEstoque } from "../types/estoque";
 
 const ROTULOS_STATUS: Record<StatusBolsa, string> = {
   COLETADA: "Coletada",
   APTA: "Apta",
   DESCARTADA: "Descartada",
+};
+
+const ROTULOS_NIVEL_ESTOQUE: Record<NivelEstoque, string> = {
+  CRITICO: "Crítico",
+  BAIXO: "Baixo",
+  NORMAL: "Normal",
 };
 
 const ROTULOS_EVENTO: Record<string, string> = {
@@ -36,4 +43,8 @@ export function rotuloStatusBolsa(status: StatusBolsa): string {
 
 export function rotuloTipoEvento(tipo: string): string {
   return ROTULOS_EVENTO[tipo] ?? tipo;
+}
+
+export function rotuloNivelEstoque(nivel: NivelEstoque): string {
+  return ROTULOS_NIVEL_ESTOQUE[nivel] ?? nivel;
 }
