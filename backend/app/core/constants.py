@@ -5,6 +5,7 @@ from typing import Literal
 
 TipoSanguineoLiteral = Literal["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
 StatusBolsaLiteral = Literal["COLETADA", "APTA", "DESCARTADA"]
+ResultadoMarcadorLiteral = Literal["NEGATIVO", "POSITIVO"]
 
 TIPOS_SANGUINEOS: tuple[str, ...] = ("A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-")
 PERFIS_USUARIO: tuple[str, ...] = ("OPERADOR", "GESTOR")

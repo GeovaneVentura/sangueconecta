@@ -1,6 +1,6 @@
 """Camada de acesso a dados do módulo de bolsas de sangue."""
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
@@ -31,6 +31,25 @@ def salvar_bolsa_e_evento_inicial(
         raise
     db.refresh(bolsa)
     return bolsa
+
+
+def salvar_triagem_e_evento(
+    db: Session,
+    bolsa: BolsaSangue,
+    triagem: TriagemSorologica,
+    evento: EventoRastreabilidade,
+) -> TriagemSorologica:
+    """Persiste triagem, atualização de estado da bolsa e evento de auditoria atomicamente."""
+    try:
+        db.add(triagem)
+        db.add(evento)
+        db.commit()
+    except SQLAlchemyError:
+        db.rollback()
+        raise
+    db.refresh(triagem)
+    db.refresh(bolsa)
+    return triagem
 
 
 def listar_bolsas_por_hemocentro(
@@ -69,3 +88,30 @@ def buscar_triagem_por_bolsa_id(db: Session, bolsa_id: int) -> TriagemSorologica
     """Busca o registro único de triagem sorológica vinculado à bolsa."""
     stmt = select(TriagemSorologica).where(TriagemSorologica.bolsa_id == bolsa_id)
     return db.scalar(stmt)
+
+
+def listar_eventos_por_bolsa_id(db: Session, bolsa_id: int) -> list[EventoRastreabilidade]:
+    """Lista eventos da bolsa em ordem cronológica crescente (append-only)."""
+    stmt = (
+        select(EventoRastreabilidade)
+        .where(EventoRastreabilidade.bolsa_id == bolsa_id)
+        .order_by(EventoRastreabilidade.ocorrido_em.asc(), EventoRastreabilidade.id.asc())
+    )
+    return list(db.scalars(stmt).all())
+
+
+def contar_bolsas_aptas_por_tipo_no_hemocentro(
+    db: Session,
+    hemocentro_id: int,
+) -> dict[str, int]:
+    """Agrega contagem de bolsas APTA não bloqueadas por tipo sanguíneo."""
+    stmt = (
+        select(BolsaSangue.tipo_sanguineo, func.count(BolsaSangue.id))
+        .where(
+            BolsaSangue.hemocentro_id == hemocentro_id,
+            BolsaSangue.status == "APTA",
+            BolsaSangue.bloqueada.is_(False),
+        )
+        .group_by(BolsaSangue.tipo_sanguineo)
+    )
+    return {str(tipo): int(qtd) for tipo, qtd in db.execute(stmt).all()}
