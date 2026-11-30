@@ -72,4 +72,6 @@ SELECT tipo_sanguineo, COUNT(*) FROM bolsas_sangue WHERE status = 'APTA' AND blo
    - `APP_ENV`: `production`
    - `DATABASE_URL`: *Connection string* copiada do botão **Connect** no Neon
    - `CORS_ORIGINS`: `http://localhost:5173` *(após publicar na Vercel, atualizar para `https://SEU-APP.vercel.app,http://localhost:5173`)*
+   - `JWT_SECRET_KEY`: chave aleatória forte (mínimo 32 caracteres — pode usar o botão **Generate** do Render)
+   - `JWT_EXPIRES_MINUTES`: `480` *(8 horas)*
 4. Valide acessando `https://SEU-SERVICO.onrender.com/health`.

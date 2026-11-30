@@ -28,6 +28,9 @@ class Settings(BaseSettings):
     database_url: str = ""
     cors_origins: str = "http://localhost:5173"
     seed_user_password: str = ""
+    jwt_secret_key: str = ""
+    jwt_algorithm: str = "HS256"
+    jwt_expires_minutes: int = 480
 
     @property
     def sqlalchemy_database_url(self) -> str:

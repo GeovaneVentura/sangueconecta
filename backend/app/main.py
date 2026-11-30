@@ -4,6 +4,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
+from app.core.error_handlers import registrar_error_handlers
+from app.modules.auth.router import router as auth_router
 from app.modules.health.router import router as health_router
 
 app = FastAPI(
@@ -11,6 +13,8 @@ app = FastAPI(
     version="0.1.0",
     description="API do protótipo SangueConecta (Monólito Modular).",
 )
+
+registrar_error_handlers(app)
 
 app.add_middleware(
     CORSMiddleware,
@@ -32,3 +36,4 @@ def read_root() -> dict[str, str]:
 
 
 app.include_router(health_router)
+app.include_router(auth_router)
