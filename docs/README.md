@@ -27,6 +27,8 @@ Para o protótipo implantado desta atividade prática, o grupo priorizou o **nú
 6. [**Contrato da API REST**](./contrato-api.md) — Especificação completa de endpoints (entrada, saída, validações, erros padronizados) e matriz de consistência com as histórias (esquema exportado em [`openapi.json`](./openapi.json)).
 7. [**Guia de Código e Regras para IA**](../AGENTS.md) — Regras verificáveis de arquitetura, limites de complexidade/tamanho, tratamento de erros, testes e template fixo de prompt.
 8. [**Registro de Uso de IA**](./registro-uso-ia.md) — Histórico transparente de ferramentas, planos, prompts, verificações e ajustes manuais.
+9. [**Relatório de Integração e Testes**](./relatorio-testes.md) — Evidências da suíte `pytest` (23 testes), auditoria arquitetural, validação das URLs publicadas e roteiro E2E.
+10. [**Retrospectiva sobre o Uso de IA**](./retrospectiva-uso-ia.pdf) ([versão Markdown](./retrospectiva-uso-ia.md)) — Análise crítica das 6 perguntas da Etapa 7.
 
 ## 3. O que Está Dentro vs. Fora do Escopo do Protótipo
 

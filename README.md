@@ -58,4 +58,12 @@ Consulte as regras completas em [AGENTS.md](./AGENTS.md).
 - [x] **Etapa 4:** Banco de dados com IA (migrations, seeds e [DER](./docs/diagrama-er.md))
 - [x] **Etapa 5:** Backend com IA (endpoints, testes e [OpenAPI](./docs/openapi.json))
 - [x] **Etapa 6:** Frontend com IA (telas consumindo a API real)
-- [ ] **Etapa 7:** Integração, testes ponta a ponta e retrospectiva sobre o uso de IA
+- [x] **Etapa 7:** Integração, testes ponta a ponta e retrospectiva sobre o uso de IA
+
+## Entregáveis da Atividade
+
+- **Pacote de contexto e arquitetura:** [docs/README.md](./docs/README.md) (histórias, ADRs 001–003, C4, DER e contrato OpenAPI)
+- **Guia de código e linters:** [AGENTS.md](./AGENTS.md)
+- **Relatório de integração e testes:** [docs/relatorio-testes.md](./docs/relatorio-testes.md)
+- **Registro de uso de IA:** [docs/registro-uso-ia.md](./docs/registro-uso-ia.md)
+- **Retrospectiva sobre o uso de IA:** [docs/retrospectiva-uso-ia.pdf](./docs/retrospectiva-uso-ia.pdf) (versão texto em [docs/retrospectiva-uso-ia.md](./docs/retrospectiva-uso-ia.md))
