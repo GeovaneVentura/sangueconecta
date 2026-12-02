@@ -8,7 +8,7 @@
 
 ## 1. Quais ferramentas e planos (gratuitos ou pagos) foram usados, e que limites atrapalharam o trabalho?
 
-O desenvolvimento foi conduzido com o agente de código **Antigravity** (assistente integrado à IDE com alternância entre modelos **Claude** para planejamento/arquitetura e **Gemini** para execução de incrementos — *[confirmar no envio: plano gratuito/estudante ou pago]*).
+O desenvolvimento foi conduzido com o agente de código **Antigravity** (assistente integrado à IDE com alternância entre modelos **Claude** para planejamento/arquitetura e **Gemini** para execução de incrementos — **plano estudante**).
 
 Os principais limites e atritos observados durante o processo foram:
 - **Compactação de contexto em conversas longas:** conforme os arquivos do repositório cresceram, a conversa exigiu sumarização automática de contexto, tornando indispensável manter o pacote `/docs` e o `AGENTS.md` atualizados como fonte de verdade persistente.
@@ -45,7 +45,7 @@ Os principais limites e atritos observados durante o processo foram:
 
 ## 5. Qual foi, aproximadamente, a proporção de código aceito como veio, ajustado e reescrito à mão?
 
-*(Estimativa do processo observado no repositório — revisar valores finais com os integrantes antes da entrega)*:
+Estimativa consolidada pelo grupo a partir do histórico de incrementos, linters e revisões:
 - **~65% aceito como veio:** estrutura base de módulos, schemas Pydantic, repositórios SQLAlchemy, serviços React, testes `pytest` e componentes de UI já gerados em conformidade com o `AGENTS.md`.
 - **~25% ajustado após verificação:** refatoração de funções barradas por ESLint/Ruff (`App.tsx`, `EstoquePage.tsx`, constantes `PLR2004`, imports `alembic`), ajuste das *constraints* na migration, substituição de `HTTP_422_UNPROCESSABLE_ENTITY` e ajustes de CORS/validação `.local`.
 - **~10% produzido/configurado diretamente pelo grupo:** definição de escopo (Opção A), revisão arquitetural das ADRs e diagramas, criação manual de contas e variáveis secretas no Neon/Render/Vercel, execução das migrations/seeds em produção e revisão de cada incremento.
